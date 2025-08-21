@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Edit User</title>
+</head>
+<body>
+
+
+
+<div class="container mt-3">
+
+
+<form
+action="/user/edit"
+method="post"
+enctype="multipart/form-data">
+
+  <div class="mb-3">
+    <label for="fullName" >Name</label>
+    <input 
+    type="text" 
+    class="form-control" 
+    id="fullName"
+    name="fullName"
+    value= "<%=user.name%>">
+  </div>
+
+ <div class="mb-3">
+    <label for="email" >Mail</label>
+    <input 
+    type="email" 
+    class="form-control"
+    id="email"
+    name="email"
+    value="<%=user.email %>" >
+  </div>
+
+   <label for="profileimg"> Profile img </label>
+    <input 
+    type="file" 
+    accept="image/png, image/jpeg, null"
+    class="form-control"
+    id="profileimg"
+    name="profileimg" >
+
+  <button type="submit" class=" mt-4 btn btn-primary" >Submit</button>
+
+</form>
+
+
+
+</div>
+
+
+     <%- include('./partials/scripts') %>
+                                
+</body>
+</html>

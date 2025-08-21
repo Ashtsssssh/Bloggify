@@ -1,0 +1,36 @@
+
+
+edit post route an edit images and body  ✅
+
+edit id route  ✅
+edit password route (asks password)  
+
+
+authorization, protected routes ✅
+ RETRircts unaut usered to acess anyhing and also wrong ser cant edit your blog thanks to restrict to that  ✅
+
+
+
+tag search  ✅
+// add tag search ✅
+each tags button ✅
+
+
+// FIXUPSSSS
+
+// UPLOAD NOW
+
+
+myblogs pageeee
+
+auto signin on signup
+
+styling
+
+
+
+//future updates  
+
+join tag search
+tag delete
+comment delete

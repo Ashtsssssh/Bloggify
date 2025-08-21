@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>HomePage</title>
+</head>
+<body>
+
+<h2> Welcome,<%=JSON.stringify(user.name) %> </h2> 
+<!--  -->
+
+  
+  <form 
+  class="form-inline" 
+  action="/blog/search"
+  method="get">
+     
+    <%- include('./partials/tag') %>
+    <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+  </form>
+
+
+
+<div class="container mt-3 row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+
+
+    <% blogs.forEach( blog => { %>
+    <% if (blog!=null) { %>
+      <%-include('./partials/card' ,{ blog } ) %>
+    <% } %>
+    <% }) %>
+  
+
+</div>
+    
+   
+
+     <%- include('./partials/scripts') %>
+                                
+</body>
+</html>

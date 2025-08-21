@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Your Blog</title>
+</head>
+<body>
+
+<!-- MAKE COOL CARD -->
+
+
+<div class=" container mt-3 p-3 mb-2 bg-dark text-white">
+    <h2 class="text-center mb-2"> <%= blog.title %></h2>
+    <img class="rounded mx-auto d-block mb-4"  alt="..." src="<%= blog.coverImageURL %>" width="60%">
+
+     <p class="text-center mt-5 mb-2"> <%= blog.body %></p>
+<br>
+
+ <% tags.forEach(tag => { %>
+      
+    
+        <form class="badge bg-info text-light border rounded-pill px-2 py-1 small"action="/blog/search" method="get">
+
+          <input type="hidden" name="tags[]" value="<%= tag._id %>" />
+
+          <button type="submit" class="btn text-light p-0 m-0 border-0 bg-transparent"> <%= tag.name %></button>
+        </form>
+
+ 
+
+  
+
+ <% }) %>
+
+  <div class="container text-white-50 pt-3">
+    <img class="mt-2"src="<%= blog.createdBy.profileImageURL%>" style="border-radius: 50%;" width="40px">
+      <%= blog.createdBy.fullName %>
+  </div>
+  
+
+<!-- EDIT FORMMMM -->
+
+
+<br>
+
+  <% if (locals.user && blog.createdBy.fullName===user.name) { %>
+
+  <button class="btn btn-primary" onclick="toggleEdit()">Edit</button>
+  
+  <div id="editSection" class="edit-box hidden">
+
+   <form 
+   action="/blog/edit/<%= blog._id %>" 
+   method="post"
+   enctype="multipart/form-data">
+
+    <div class="mb-3">
+    <label for="body" >Body</label>
+    <textarea
+    type="text" 
+    class="form-control"
+    id="body"
+    name="body"
+    ><%= blog.body %></textarea>
+
+    <label for="coverImage" >Cover Image</label>
+    <input 
+    type="file" 
+    accept="image/png, image/jpeg "
+    class="form-control"
+    id="coverImage"
+    name="coverImage" >
+  </div>
+
+    <button class="btn btn-primary mb-2" onclick="toggleEdit()" type="submit">Edit Post</button>
+   </form>
+    <form action="/blog/delete/<%= blog._id %>" method="post"  enctype="multipart/form-data">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+   </div>
+  <% } %>
+ 
+</div>
+
+
+
+<!-- COMMENTS! -->
+
+<div class="container pt-4 pb-4 mt-5 bg-dark text-white">
+  <h3>Comments (<%= comments.length%>) </h3>
+  <!-- render alll comms -->
+
+  
+
+    <% if (locals.user) { %>
+     
+   <form action="/blog/comment/<%= blog.id %>" method="post" >
+        
+      <div class="mb-3">
+      <input 
+        type="text" 
+        class="form-control" 
+        name="content"
+        placeholder="Enter your thoughts..." >
+      </div>
+
+
+      <button type="submit" class="btn btn-sm btn-primary" > Add </button>
+
+   </form>
+    <% } %>
+
+  <div class="mt-3">
+
+    <% comments.forEach(comment =>{ %>
+
+      <img class="mt-2"src="<%= comment.createdBy.profileImageURL%>" style="border-radius: 50%;" width="20px">
+      <%= comment.createdBy.fullName %>: <pre ><%= comment.content%></pre>
+      
+ 
+   <% }) %>
+  
+  </div>
+
+</div>
+
+
+
+<!-- BOILER  -->
+
+<%- include('./partials/scripts') %>
+
+<script>
+    function toggleEdit() {
+      const section = document.getElementById('editSection');
+      section.classList.toggle('hidden');
+    }
+</script>
+
+<style>
+  .hidden {
+    display: none;
+  }
+</style>
+    
+</body>
+</html>
